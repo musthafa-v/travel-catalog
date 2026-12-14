@@ -58,10 +58,22 @@ header.bar { position: sticky; top: 0; z-index: 2; background: var(--green); col
 .plan dt { color: var(--green); font-weight: 600; }
 .plan dd { margin: 0; }
 .cta { position: sticky; bottom: 0; padding: 12px 16px 16px; background: linear-gradient(to top, #fff 75%, rgb(255 255 255 / 0)); }
+[hidden] { display: none !important; }
+.trip label, .ages span { display: block; margin: 14px 0 6px; font-weight: 600; font-size: 14px; }
+.trip label small { font-weight: 400; color: var(--muted); }
+.trip select, .trip input { width: 100%; padding: 11px 12px; border: 1px solid #d1d7db; border-radius: 10px; font: inherit; background: #fff; color: var(--text); }
+.trip select:focus, .trip input:focus { outline: 2px solid var(--green); border-color: var(--green); }
+.trip input[name="pickupOther"] { margin-top: 8px; }
+.trip .invalid { border-color: #d93025; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.ages { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ages span { width: 100%; margin-bottom: 0; }
+.ages select { width: auto; min-width: 78px; }
+.error { color: #d93025; font-size: 14px; margin: 12px 0 0; }
 </style>
 </head>
 <body>
-<div class="page">
+<div class="page" data-phone="918884437080" data-source="Catalog page">
 <div id="list">
   <header class="bar">Catalog</header>
   <div class="biz">
@@ -203,8 +215,24 @@ header.bar { position: sticky; top: 0; z-index: 2; background: var(--green); col
     <ul class="ticks"><li>2 nights in a 3-star hill resort</li><li>Daily breakfast</li><li>Pick-up and drop by private cab</li><li>Munnar sightseeing</li></ul>
     <h3>Day plan</h3>
     <dl class="plan"><dt>Day 1</dt><dd>Arrive, drive up to Munnar past Cheeyappara waterfalls</dd><dt>Day 2</dt><dd>Eravikulam National Park, tea museum and Mattupetty dam</dd><dt>Day 3</dt><dd>Check out and drop</dd></dl>
+    <form class="trip" id="pkg-mun-2n-form" data-request="Hi! I&#39;d like a quote for Munnar Tea Trails 2N (code MUN-2N)" novalidate>
+    <h3>Your trip</h3>
+    <div class="pair">
+      <div><label for="pkg-mun-2n-month">Travel month</label><select id="pkg-mun-2n-month" name="month" class="months"><option>December 2026</option><option>January 2027</option><option>February 2027</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027</option><option>July 2027</option><option>August 2027</option><option>September 2027</option><option>October 2027</option><option>November 2027</option></select></div>
+      <div><label for="pkg-mun-2n-date">Start date <small>(optional)</small></label><input id="pkg-mun-2n-date" name="date" type="date" min="2026-12-14"></div>
+    </div>
+    <div class="pair">
+      <div><label for="pkg-mun-2n-adults">Adults <small>(12+)</small></label><select id="pkg-mun-2n-adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+      <div><label for="pkg-mun-2n-kids">Children <small>(below 12)</small></label><select id="pkg-mun-2n-kids" name="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    </div>
+    <div class="ages" hidden><span>Children's ages</span><select name="age" aria-label="Age of child 1" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 2" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 3" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 4" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 5" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 6" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+    <label for="pkg-mun-2n-pickup">Pickup</label><select id="pkg-mun-2n-pickup" name="pickup"><option>Kochi airport</option><option>Trivandrum airport</option><option>Kochi railway station (Ernakulam)</option><option>Calicut airport</option><option>Other</option></select>
+    <input name="pickupOther" placeholder="Airport, station or hotel" aria-label="Other pickup" maxlength="80" hidden>
+    <label for="pkg-mun-2n-traveller">Your name</label><input id="pkg-mun-2n-traveller" name="traveller" autocomplete="name" maxlength="60" required>
+    <p class="error" role="alert" hidden></p>
+  </form>
   </div>
-  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Munnar%20Tea%20Trails%202N%20(code%20MUN-2N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+  <div class="cta"><a class="button quote" data-form="pkg-mun-2n-form" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Munnar%20Tea%20Trails%202N%20(code%20MUN-2N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
 </section>
 <section class="detail" id="pkg-alp-1n">
   <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#f9dcb4"/>
@@ -224,8 +252,24 @@ header.bar { position: sticky; top: 0; z-index: 2; background: var(--green); col
     <ul class="ticks"><li>1 night on a private houseboat</li><li>All meals on board</li><li>Pick-up and drop by private cab</li></ul>
     <h3>Day plan</h3>
     <dl class="plan"><dt>Day 1</dt><dd>Board the houseboat at noon, cruise the backwaters, sunset on the lake</dd><dt>Day 2</dt><dd>Breakfast on board, check out and drop</dd></dl>
+    <form class="trip" id="pkg-alp-1n-form" data-request="Hi! I&#39;d like a quote for Alleppey Houseboat 1N (code ALP-1N)" novalidate>
+    <h3>Your trip</h3>
+    <div class="pair">
+      <div><label for="pkg-alp-1n-month">Travel month</label><select id="pkg-alp-1n-month" name="month" class="months"><option>December 2026</option><option>January 2027</option><option>February 2027</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027</option><option>July 2027</option><option>August 2027</option><option>September 2027</option><option>October 2027</option><option>November 2027</option></select></div>
+      <div><label for="pkg-alp-1n-date">Start date <small>(optional)</small></label><input id="pkg-alp-1n-date" name="date" type="date" min="2026-12-14"></div>
+    </div>
+    <div class="pair">
+      <div><label for="pkg-alp-1n-adults">Adults <small>(12+)</small></label><select id="pkg-alp-1n-adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+      <div><label for="pkg-alp-1n-kids">Children <small>(below 12)</small></label><select id="pkg-alp-1n-kids" name="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    </div>
+    <div class="ages" hidden><span>Children's ages</span><select name="age" aria-label="Age of child 1" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 2" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 3" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 4" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 5" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 6" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+    <label for="pkg-alp-1n-pickup">Pickup</label><select id="pkg-alp-1n-pickup" name="pickup"><option>Kochi airport</option><option>Trivandrum airport</option><option>Kochi railway station (Ernakulam)</option><option>Calicut airport</option><option>Other</option></select>
+    <input name="pickupOther" placeholder="Airport, station or hotel" aria-label="Other pickup" maxlength="80" hidden>
+    <label for="pkg-alp-1n-traveller">Your name</label><input id="pkg-alp-1n-traveller" name="traveller" autocomplete="name" maxlength="60" required>
+    <p class="error" role="alert" hidden></p>
+  </form>
   </div>
-  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Alleppey%20Houseboat%201N%20(code%20ALP-1N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+  <div class="cta"><a class="button quote" data-form="pkg-alp-1n-form" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Alleppey%20Houseboat%201N%20(code%20ALP-1N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
 </section>
 <section class="detail" id="pkg-wyd-3n">
   <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#d9efe0"/>
@@ -244,8 +288,24 @@ header.bar { position: sticky; top: 0; z-index: 2; background: var(--green); col
     <ul class="ticks"><li>3 nights in a 3-star resort</li><li>Breakfast and dinner</li><li>Private cab for the whole trip</li><li>Wayanad sightseeing</li></ul>
     <h3>Day plan</h3>
     <dl class="plan"><dt>Day 1</dt><dd>Arrive and check in, evening at leisure</dd><dt>Day 2</dt><dd>Edakkal caves and Soochipara waterfalls</dd><dt>Day 3</dt><dd>Muthanga wildlife sanctuary and Banasura dam</dd><dt>Day 4</dt><dd>Check out and drop</dd></dl>
+    <form class="trip" id="pkg-wyd-3n-form" data-request="Hi! I&#39;d like a quote for Wayanad Escape 3N (code WYD-3N)" novalidate>
+    <h3>Your trip</h3>
+    <div class="pair">
+      <div><label for="pkg-wyd-3n-month">Travel month</label><select id="pkg-wyd-3n-month" name="month" class="months"><option>December 2026</option><option>January 2027</option><option>February 2027</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027</option><option>July 2027</option><option>August 2027</option><option>September 2027</option><option>October 2027</option><option>November 2027</option></select></div>
+      <div><label for="pkg-wyd-3n-date">Start date <small>(optional)</small></label><input id="pkg-wyd-3n-date" name="date" type="date" min="2026-12-14"></div>
+    </div>
+    <div class="pair">
+      <div><label for="pkg-wyd-3n-adults">Adults <small>(12+)</small></label><select id="pkg-wyd-3n-adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+      <div><label for="pkg-wyd-3n-kids">Children <small>(below 12)</small></label><select id="pkg-wyd-3n-kids" name="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    </div>
+    <div class="ages" hidden><span>Children's ages</span><select name="age" aria-label="Age of child 1" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 2" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 3" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 4" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 5" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 6" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+    <label for="pkg-wyd-3n-pickup">Pickup</label><select id="pkg-wyd-3n-pickup" name="pickup"><option>Kochi airport</option><option>Trivandrum airport</option><option>Kochi railway station (Ernakulam)</option><option>Calicut airport</option><option>Other</option></select>
+    <input name="pickupOther" placeholder="Airport, station or hotel" aria-label="Other pickup" maxlength="80" hidden>
+    <label for="pkg-wyd-3n-traveller">Your name</label><input id="pkg-wyd-3n-traveller" name="traveller" autocomplete="name" maxlength="60" required>
+    <p class="error" role="alert" hidden></p>
+  </form>
   </div>
-  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Wayanad%20Escape%203N%20(code%20WYD-3N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+  <div class="cta"><a class="button quote" data-form="pkg-wyd-3n-form" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Wayanad%20Escape%203N%20(code%20WYD-3N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
 </section>
 <section class="detail" id="pkg-ker-5n">
   <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#d6ecf3"/>
@@ -263,8 +323,24 @@ header.bar { position: sticky; top: 0; z-index: 2; background: var(--green); col
     <ul class="ticks"><li>5 nights in 3-star hotels and a houseboat</li><li>Breakfast and dinner (all meals on the houseboat)</li><li>Private cab for the whole trip</li><li>Sightseeing as per the plan</li></ul>
     <h3>Day plan</h3>
     <dl class="plan"><dt>Day 1</dt><dd>Arrive in Kochi: Fort Kochi and Chinese fishing nets</dd><dt>Day 2</dt><dd>Drive to Munnar, tea gardens on the way</dd><dt>Day 3</dt><dd>Eravikulam National Park and Mattupetty dam</dd><dt>Day 4</dt><dd>Thekkady: spice plantation and Periyar lake</dd><dt>Day 5</dt><dd>Alleppey houseboat cruise</dd><dt>Day 6</dt><dd>Check out and drop</dd></dl>
+    <form class="trip" id="pkg-ker-5n-form" data-request="Hi! I&#39;d like a quote for Kerala Classic 5N (code KER-5N)" novalidate>
+    <h3>Your trip</h3>
+    <div class="pair">
+      <div><label for="pkg-ker-5n-month">Travel month</label><select id="pkg-ker-5n-month" name="month" class="months"><option>December 2026</option><option>January 2027</option><option>February 2027</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027</option><option>July 2027</option><option>August 2027</option><option>September 2027</option><option>October 2027</option><option>November 2027</option></select></div>
+      <div><label for="pkg-ker-5n-date">Start date <small>(optional)</small></label><input id="pkg-ker-5n-date" name="date" type="date" min="2026-12-14"></div>
+    </div>
+    <div class="pair">
+      <div><label for="pkg-ker-5n-adults">Adults <small>(12+)</small></label><select id="pkg-ker-5n-adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+      <div><label for="pkg-ker-5n-kids">Children <small>(below 12)</small></label><select id="pkg-ker-5n-kids" name="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    </div>
+    <div class="ages" hidden><span>Children's ages</span><select name="age" aria-label="Age of child 1" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 2" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 3" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 4" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 5" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 6" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+    <label for="pkg-ker-5n-pickup">Pickup</label><select id="pkg-ker-5n-pickup" name="pickup"><option>Kochi airport</option><option>Trivandrum airport</option><option>Kochi railway station (Ernakulam)</option><option>Calicut airport</option><option>Other</option></select>
+    <input name="pickupOther" placeholder="Airport, station or hotel" aria-label="Other pickup" maxlength="80" hidden>
+    <label for="pkg-ker-5n-traveller">Your name</label><input id="pkg-ker-5n-traveller" name="traveller" autocomplete="name" maxlength="60" required>
+    <p class="error" role="alert" hidden></p>
+  </form>
   </div>
-  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Kerala%20Classic%205N%20(code%20KER-5N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+  <div class="cta"><a class="button quote" data-form="pkg-ker-5n-form" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Kerala%20Classic%205N%20(code%20KER-5N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
 </section>
 <section class="detail" id="pkg-bea-4n">
   <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#bfe3f2"/>
@@ -284,8 +360,24 @@ header.bar { position: sticky; top: 0; z-index: 2; background: var(--green); col
     <ul class="ticks"><li>4 nights in 3-star beach resorts</li><li>Daily breakfast</li><li>Airport pick-up and drop</li><li>Sightseeing by private cab</li></ul>
     <h3>Day plan</h3>
     <dl class="plan"><dt>Day 1</dt><dd>Arrive in Trivandrum, check in at Kovalam, evening at Lighthouse beach</dd><dt>Day 2</dt><dd>Padmanabhaswamy temple and Poovar backwaters</dd><dt>Day 3</dt><dd>Drive to Varkala, cliff-top cafes at sunset</dd><dt>Day 4</dt><dd>Free day on the beach</dd><dt>Day 5</dt><dd>Check out and airport drop</dd></dl>
+    <form class="trip" id="pkg-bea-4n-form" data-request="Hi! I&#39;d like a quote for Kovalam &amp; Varkala Beaches 4N (code BEA-4N)" novalidate>
+    <h3>Your trip</h3>
+    <div class="pair">
+      <div><label for="pkg-bea-4n-month">Travel month</label><select id="pkg-bea-4n-month" name="month" class="months"><option>December 2026</option><option>January 2027</option><option>February 2027</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027</option><option>July 2027</option><option>August 2027</option><option>September 2027</option><option>October 2027</option><option>November 2027</option></select></div>
+      <div><label for="pkg-bea-4n-date">Start date <small>(optional)</small></label><input id="pkg-bea-4n-date" name="date" type="date" min="2026-12-14"></div>
+    </div>
+    <div class="pair">
+      <div><label for="pkg-bea-4n-adults">Adults <small>(12+)</small></label><select id="pkg-bea-4n-adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+      <div><label for="pkg-bea-4n-kids">Children <small>(below 12)</small></label><select id="pkg-bea-4n-kids" name="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    </div>
+    <div class="ages" hidden><span>Children's ages</span><select name="age" aria-label="Age of child 1" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 2" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 3" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 4" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 5" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 6" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+    <label for="pkg-bea-4n-pickup">Pickup</label><select id="pkg-bea-4n-pickup" name="pickup"><option>Kochi airport</option><option>Trivandrum airport</option><option>Kochi railway station (Ernakulam)</option><option>Calicut airport</option><option>Other</option></select>
+    <input name="pickupOther" placeholder="Airport, station or hotel" aria-label="Other pickup" maxlength="80" hidden>
+    <label for="pkg-bea-4n-traveller">Your name</label><input id="pkg-bea-4n-traveller" name="traveller" autocomplete="name" maxlength="60" required>
+    <p class="error" role="alert" hidden></p>
+  </form>
   </div>
-  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Kovalam%20%26%20Varkala%20Beaches%204N%20(code%20BEA-4N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+  <div class="cta"><a class="button quote" data-form="pkg-bea-4n-form" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Kovalam%20%26%20Varkala%20Beaches%204N%20(code%20BEA-4N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
 </section>
 <section class="detail" id="pkg-kas-5n">
   <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#dbeaf7"/>
@@ -303,8 +395,24 @@ header.bar { position: sticky; top: 0; z-index: 2; background: var(--green); col
     <ul class="ticks"><li>5 nights in 3-star hotels</li><li>Breakfast and dinner</li><li>Airport pick-up and drop</li><li>Sightseeing by private cab</li></ul>
     <h3>Day plan</h3>
     <dl class="plan"><dt>Day 1</dt><dd>Arrive in Srinagar, shikara ride on Dal Lake</dd><dt>Day 2</dt><dd>Mughal gardens and old city</dd><dt>Day 3</dt><dd>Gulmarg: gondola ride and snow point</dd><dt>Day 4</dt><dd>Pahalgam via saffron fields</dd><dt>Day 5</dt><dd>Aru and Betaab valleys</dd><dt>Day 6</dt><dd>Check out and airport drop</dd></dl>
+    <form class="trip" id="pkg-kas-5n-form" data-request="Hi! I&#39;d like a quote for Kashmir Paradise 5N (code KAS-5N)" novalidate>
+    <h3>Your trip</h3>
+    <div class="pair">
+      <div><label for="pkg-kas-5n-month">Travel month</label><select id="pkg-kas-5n-month" name="month" class="months"><option>December 2026</option><option>January 2027</option><option>February 2027</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027</option><option>July 2027</option><option>August 2027</option><option>September 2027</option><option>October 2027</option><option>November 2027</option></select></div>
+      <div><label for="pkg-kas-5n-date">Start date <small>(optional)</small></label><input id="pkg-kas-5n-date" name="date" type="date" min="2026-12-14"></div>
+    </div>
+    <div class="pair">
+      <div><label for="pkg-kas-5n-adults">Adults <small>(12+)</small></label><select id="pkg-kas-5n-adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+      <div><label for="pkg-kas-5n-kids">Children <small>(below 12)</small></label><select id="pkg-kas-5n-kids" name="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    </div>
+    <div class="ages" hidden><span>Children's ages</span><select name="age" aria-label="Age of child 1" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 2" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 3" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 4" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 5" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 6" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+    <label for="pkg-kas-5n-pickup">Pickup</label><select id="pkg-kas-5n-pickup" name="pickup"><option>Srinagar airport</option><option>Jammu railway station</option><option>Other</option></select>
+    <input name="pickupOther" placeholder="Airport, station or hotel" aria-label="Other pickup" maxlength="80" hidden>
+    <label for="pkg-kas-5n-traveller">Your name</label><input id="pkg-kas-5n-traveller" name="traveller" autocomplete="name" maxlength="60" required>
+    <p class="error" role="alert" hidden></p>
+  </form>
   </div>
-  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Kashmir%20Paradise%205N%20(code%20KAS-5N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+  <div class="cta"><a class="button quote" data-form="pkg-kas-5n-form" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Kashmir%20Paradise%205N%20(code%20KAS-5N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
 </section>
 <section class="detail" id="pkg-raj-6n">
   <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#fde2c4"/>
@@ -323,8 +431,24 @@ header.bar { position: sticky; top: 0; z-index: 2; background: var(--green); col
     <ul class="ticks"><li>6 nights in 3-star heritage hotels</li><li>Daily breakfast</li><li>Private cab for the whole trip</li><li>City tours as per the plan</li></ul>
     <h3>Day plan</h3>
     <dl class="plan"><dt>Day 1</dt><dd>Arrive in Jaipur, evening at Chokhi Dhani</dd><dt>Day 2</dt><dd>Amber fort, City Palace and Hawa Mahal</dd><dt>Day 3</dt><dd>Drive to Jodhpur</dd><dt>Day 4</dt><dd>Mehrangarh fort and the blue city</dd><dt>Day 5</dt><dd>Drive to Udaipur via Ranakpur</dd><dt>Day 6</dt><dd>Lake Pichola boat ride and City Palace</dd><dt>Day 7</dt><dd>Check out and drop</dd></dl>
+    <form class="trip" id="pkg-raj-6n-form" data-request="Hi! I&#39;d like a quote for Royal Rajasthan 6N (code RAJ-6N)" novalidate>
+    <h3>Your trip</h3>
+    <div class="pair">
+      <div><label for="pkg-raj-6n-month">Travel month</label><select id="pkg-raj-6n-month" name="month" class="months"><option>December 2026</option><option>January 2027</option><option>February 2027</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027</option><option>July 2027</option><option>August 2027</option><option>September 2027</option><option>October 2027</option><option>November 2027</option></select></div>
+      <div><label for="pkg-raj-6n-date">Start date <small>(optional)</small></label><input id="pkg-raj-6n-date" name="date" type="date" min="2026-12-14"></div>
+    </div>
+    <div class="pair">
+      <div><label for="pkg-raj-6n-adults">Adults <small>(12+)</small></label><select id="pkg-raj-6n-adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+      <div><label for="pkg-raj-6n-kids">Children <small>(below 12)</small></label><select id="pkg-raj-6n-kids" name="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    </div>
+    <div class="ages" hidden><span>Children's ages</span><select name="age" aria-label="Age of child 1" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 2" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 3" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 4" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 5" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 6" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+    <label for="pkg-raj-6n-pickup">Pickup</label><select id="pkg-raj-6n-pickup" name="pickup"><option>Jaipur airport</option><option>Udaipur airport</option><option>Jodhpur airport</option><option>Jaipur railway station</option><option>Other</option></select>
+    <input name="pickupOther" placeholder="Airport, station or hotel" aria-label="Other pickup" maxlength="80" hidden>
+    <label for="pkg-raj-6n-traveller">Your name</label><input id="pkg-raj-6n-traveller" name="traveller" autocomplete="name" maxlength="60" required>
+    <p class="error" role="alert" hidden></p>
+  </form>
   </div>
-  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Royal%20Rajasthan%206N%20(code%20RAJ-6N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+  <div class="cta"><a class="button quote" data-form="pkg-raj-6n-form" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Royal%20Rajasthan%206N%20(code%20RAJ-6N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
 </section>
 <section class="detail" id="pkg-jsm-2n">
   <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#f7d9a3"/>
@@ -342,8 +466,24 @@ header.bar { position: sticky; top: 0; z-index: 2; background: var(--green); col
     <ul class="ticks"><li>2 nights in a desert camp</li><li>Breakfast and dinner</li><li>Camel safari at Sam sand dunes</li><li>Folk music evening</li></ul>
     <h3>Day plan</h3>
     <dl class="plan"><dt>Day 1</dt><dd>Arrive, Jaisalmer fort and Patwon ki Haveli</dd><dt>Day 2</dt><dd>Camel safari and sunset on the dunes</dd><dt>Day 3</dt><dd>Check out and drop</dd></dl>
+    <form class="trip" id="pkg-jsm-2n-form" data-request="Hi! I&#39;d like a quote for Jaisalmer Desert Camp 2N (code JSM-2N)" novalidate>
+    <h3>Your trip</h3>
+    <div class="pair">
+      <div><label for="pkg-jsm-2n-month">Travel month</label><select id="pkg-jsm-2n-month" name="month" class="months"><option>December 2026</option><option>January 2027</option><option>February 2027</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027</option><option>July 2027</option><option>August 2027</option><option>September 2027</option><option>October 2027</option><option>November 2027</option></select></div>
+      <div><label for="pkg-jsm-2n-date">Start date <small>(optional)</small></label><input id="pkg-jsm-2n-date" name="date" type="date" min="2026-12-14"></div>
+    </div>
+    <div class="pair">
+      <div><label for="pkg-jsm-2n-adults">Adults <small>(12+)</small></label><select id="pkg-jsm-2n-adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+      <div><label for="pkg-jsm-2n-kids">Children <small>(below 12)</small></label><select id="pkg-jsm-2n-kids" name="kids"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    </div>
+    <div class="ages" hidden><span>Children's ages</span><select name="age" aria-label="Age of child 1" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 2" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 3" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 4" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 5" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select><select name="age" aria-label="Age of child 6" hidden><option value="">Age</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+    <label for="pkg-jsm-2n-pickup">Pickup</label><select id="pkg-jsm-2n-pickup" name="pickup"><option>Jaipur airport</option><option>Udaipur airport</option><option>Jodhpur airport</option><option>Jaipur railway station</option><option>Other</option></select>
+    <input name="pickupOther" placeholder="Airport, station or hotel" aria-label="Other pickup" maxlength="80" hidden>
+    <label for="pkg-jsm-2n-traveller">Your name</label><input id="pkg-jsm-2n-traveller" name="traveller" autocomplete="name" maxlength="60" required>
+    <p class="error" role="alert" hidden></p>
+  </form>
   </div>
-  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Jaisalmer%20Desert%20Camp%202N%20(code%20JSM-2N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+  <div class="cta"><a class="button quote" data-form="pkg-jsm-2n-form" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Jaisalmer%20Desert%20Camp%202N%20(code%20JSM-2N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
 </section>
 </div>
 <script>
@@ -361,6 +501,108 @@ header.bar { position: sticky; top: 0; z-index: 2; background: var(--green); col
     b.addEventListener("click", function () {
       document.querySelectorAll(".filters button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
       document.querySelectorAll(".row").forEach(function (r) { r.hidden = !!b.dataset.region && r.dataset.region !== b.dataset.region; });
+    });
+  });
+})();
+
+// The trip form: the button sends the request with the trip details, so the
+// bot can reply with the quotation straight away (format: webRequest.ts).
+(function () {
+  var page = document.querySelector(".page");
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var now = new Date();
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  var months = [];
+  for (var i = 0; i < 12; i++) {
+    var d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    months.push(MONTHS[d.getMonth()] + " " + d.getFullYear());
+  }
+
+  document.querySelectorAll("form.trip").forEach(function (form) {
+    var el = form.elements;
+    // Months and the earliest date from the customer's own today (the page may be days old).
+    el.month.innerHTML = months.map(function (m) { return "<option>" + m + "</option>"; }).join("");
+    el.date.min = today;
+    var ages = form.querySelector(".ages");
+    function showAges() {
+      var n = Number(el.kids.value);
+      ages.hidden = n === 0;
+      agesOf(form).forEach(function (s, i) { s.hidden = i >= n; });
+    }
+    el.kids.addEventListener("change", showAges);
+    function showOther(focus) {
+      el.pickupOther.hidden = el.pickup.value !== "Other";
+      if (focus && !el.pickupOther.hidden) el.pickupOther.focus();
+    }
+    el.pickup.addEventListener("change", function () { showOther(true); });
+    showOther(false);
+    el.date.addEventListener("change", function () {
+      // An exact date picks its month too.
+      if (!el.date.value) return;
+      var p = el.date.value.split("-");
+      var m = MONTHS[Number(p[1]) - 1] + " " + p[0];
+      if (months.indexOf(m) >= 0) el.month.value = m;
+    });
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    showAges();
+  });
+
+  function problem(form, message, field) {
+    var error = form.querySelector(".error");
+    error.textContent = message;
+    error.hidden = false;
+    form.querySelectorAll(".invalid").forEach(function (f) { f.classList.remove("invalid"); });
+    if (field) {
+      field.classList.add("invalid");
+      field.focus();
+      field.scrollIntoView({ block: "center" });
+    }
+    return null;
+  }
+
+  // The request text, or null (with the reason shown) when something is missing.
+  function request(form) {
+    var el = form.elements;
+    var travel = el.month.value;
+    if (el.date.value) {
+      if (el.date.value < today) return problem(form, "Please choose a start date from today on.", el.date);
+      var p = el.date.value.split("-");
+      travel = Number(p[2]) + " " + SHORT[Number(p[1]) - 1] + " " + p[0];
+    }
+    var children = Number(el.kids.value);
+    var ages = [];
+    for (var i = 0; i < children; i++) {
+      if (agesOf(form)[i].value === "") return problem(form, "Please choose each child's age.", agesOf(form)[i]);
+      ages.push(agesOf(form)[i].value);
+    }
+    var pickup = el.pickup.value === "Other" ? el.pickupOther.value.trim() : el.pickup.value;
+    if (!pickup) return problem(form, "Please tell us where to pick you up.", el.pickupOther);
+    var name = el.traveller.value.trim();
+    if (!name) return problem(form, "Please type your name.", el.traveller);
+    form.querySelector(".error").hidden = true;
+    return [
+      form.dataset.request,
+      "Travel: " + travel,
+      "Adults: " + el.adults.value,
+      "Children: " + children + (children ? " (ages " + ages.join(", ") + ")" : ""),
+      "Pickup: " + pickup,
+      "Name: " + name,
+      "(via " + page.dataset.source + ")"
+    ].join("\n");
+  }
+  function agesOf(form) { return form.querySelectorAll("select[name=age]"); }
+
+  document.querySelectorAll("a.quote").forEach(function (button) {
+    button.addEventListener("click", function (e) {
+      var form = document.getElementById(button.dataset.form);
+      var text = form && request(form);
+      if (!text) {
+        e.preventDefault();
+        return;
+      }
+      button.href = "https://wa.me/" + page.dataset.phone + "?text=" + encodeURIComponent(text);
     });
   });
 })();
