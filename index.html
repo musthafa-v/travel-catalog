@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday Trails (sample): holiday packages</title>
+<meta name="description" content="8 holiday packages with prices and day plans. Get your quotation on WhatsApp.">
+<meta property="og:title" content="Holiday Trails (sample): holiday packages">
+<meta property="og:description" content="8 holiday packages with prices and day plans. Get your quotation on WhatsApp.">
+<meta name="theme-color" content="#008069">
+<style>
+:root { --green: #008069; --green-soft: #e7f6ee; --text: #111b21; --muted: #667781; --line: #e9edef; --chip: #f0f2f5; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+a { color: inherit; text-decoration: none; }
+.page { max-width: 560px; margin: 0 auto; min-height: 100vh; background: #fff; }
+header.bar { position: sticky; top: 0; z-index: 2; background: var(--green); color: #fff; padding: 14px 16px; font-size: 22px; font-weight: 700; }
+.biz { display: flex; gap: 14px; align-items: center; padding: 16px; }
+.avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--green-soft); color: var(--green); display: grid; place-items: center; font-size: 26px; font-weight: 700; flex: none; }
+.biz h1 { margin: 0; font-size: 20px; }
+.biz p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.sample { margin: 0 16px 8px; padding: 8px 12px; border-radius: 8px; background: #fff4e5; color: #8a4b00; font-size: 13px; }
+.filters { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 12px; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.filters button { flex: none; border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 999px; padding: 7px 16px; font: inherit; font-size: 15px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--green-soft); border-color: var(--green-soft); color: var(--green); font-weight: 600; }
+.row { display: flex; gap: 14px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.row:active { background: #f5f6f6; }
+.row[hidden] { display: none; }
+.pic { position: relative; overflow: hidden; display: block; background: var(--chip); }
+.pic svg, .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile { width: 84px; height: 84px; border-radius: 12px; flex: none; }
+.info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.name { font-weight: 600; font-size: 17px; }
+.sub { color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.price { font-weight: 700; font-size: 17px; margin-top: 2px; }
+.price small, .big small { font-weight: 400; color: var(--muted); font-size: 13px; }
+.chev { color: var(--muted); font-size: 28px; flex: none; }
+.foot { padding: 20px 16px 32px; }
+.button { display: flex; gap: 10px; align-items: center; justify-content: center; width: 100%; background: var(--green); color: #fff; border-radius: 999px; padding: 15px 20px; font-weight: 600; font-size: 17px; }
+.detail { display: none; }
+.detail:target { display: block; }
+.page:has(.detail:target) #list, .page.showing #list { display: none; }
+.banner { position: relative; }
+.banner .art { display: block; width: 100%; height: 240px; }
+.back { position: absolute; top: 12px; left: 12px; width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 22px; box-shadow: 0 1px 4px rgb(0 0 0 / .2); }
+.body { padding: 16px 16px 8px; }
+.body h2 { margin: 0; font-size: 26px; line-height: 1.2; }
+.company { margin: 4px 0 12px; color: var(--green); }
+.big { margin: 0; font-size: 30px; font-weight: 700; }
+.note { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.chips span { background: var(--chip); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+.body h3 { margin: 20px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 18px; }
+.ticks { list-style: none; margin: 0; padding: 0; }
+.ticks li { position: relative; padding: 4px 0 4px 30px; }
+.ticks li::before { content: "✓"; position: absolute; left: 4px; color: var(--green); font-weight: 700; }
+.plan { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; }
+.plan dt { color: var(--green); font-weight: 600; }
+.plan dd { margin: 0; }
+.cta { position: sticky; bottom: 0; padding: 12px 16px 16px; background: linear-gradient(to top, #fff 75%, rgb(255 255 255 / 0)); }
+</style>
+</head>
+<body>
+<div class="page">
+<div id="list">
+  <header class="bar">Catalog</header>
+  <div class="biz">
+    <div class="avatar">H</div>
+    <div><h1>Holiday Trails (sample)</h1><p>Holiday packages · 8 packages</p></div>
+  </div>
+  <p class="sample">Sample prices for testing; real rates coming soon.</p>
+  <nav class="filters" aria-label="Regions">
+    <button type="button" aria-pressed="true" data-region="">All</button>
+    <button type="button" aria-pressed="false" data-region="Kerala">Kerala</button>
+    <button type="button" aria-pressed="false" data-region="Kashmir">Kashmir</button>
+    <button type="button" aria-pressed="false" data-region="Rajasthan">Rajasthan</button>
+  </nav>
+  <a class="row" href="#pkg-mun-2n" data-region="Kerala">
+  <span class="pic tile"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#d6ecf3"/>
+        <circle cx="132" cy="28" r="11" fill="#f6c445"/>
+        <path d="M0 70 L58 30 L104 62 L146 36 L200 66 V100 H0 Z" fill="#7fb77e"/>
+        <path d="M0 80 L70 46 L138 80 L200 72 V100 H0 Z" fill="#4f9a5c"/>
+        <path d="M0 86 H200 M0 92 H200 M0 98 H200" stroke="#3d7f4a" stroke-width="2.2"/></svg></span>
+  <span class="info">
+    <span class="name">Munnar Tea Trails 2N</span>
+    <span class="sub">2N / 3D · Munnar</span>
+    <span class="price">₹8,500 <small>per person</small></span>
+  </span>
+  <span class="chev" aria-hidden="true">›</span>
+</a>
+  <a class="row" href="#pkg-alp-1n" data-region="Kerala">
+  <span class="pic tile"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#f9dcb4"/>
+        <circle cx="100" cy="50" r="15" fill="#f4a259"/>
+        <rect y="56" width="200" height="44" fill="#4f8f8f"/>
+        <path d="M74 62 H126 L118 70 H82 Z" fill="#5a3825"/>
+        <path d="M84 62 Q100 50 116 62 Z" fill="#c98b4a"/>
+        <path d="M80 78 H120 M88 84 H112" stroke="#8cc0bd" stroke-width="2" stroke-linecap="round"/>
+        <path d="M40 22 q5 -5 10 0 q5 -5 10 0 M150 30 q4 -4 8 0 q4 -4 8 0" stroke="#5a3825" stroke-width="1.6" fill="none"/></svg></span>
+  <span class="info">
+    <span class="name">Alleppey Houseboat 1N</span>
+    <span class="sub">1N / 2D · Alleppey</span>
+    <span class="price">₹6,500 <small>per person</small></span>
+  </span>
+  <span class="chev" aria-hidden="true">›</span>
+</a>
+  <a class="row" href="#pkg-wyd-3n" data-region="Kerala">
+  <span class="pic tile"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#d9efe0"/>
+        <path d="M0 70 Q60 50 120 66 T200 60 V100 H0 Z" fill="#8cc58c"/>
+        <path d="M0 84 Q100 72 200 84 V100 H0 Z" fill="#5fa65f"/>
+        <rect x="66" y="56" width="4" height="24" fill="#6b4226"/><circle cx="68" cy="50" r="13" fill="#3f8f55"/>
+        <rect x="128" y="52" width="4" height="26" fill="#6b4226"/><circle cx="130" cy="44" r="15" fill="#2f7a46"/>
+        <rect x="98" y="62" width="3" height="16" fill="#6b4226"/><circle cx="99.5" cy="58" r="9" fill="#4f9a5c"/></svg></span>
+  <span class="info">
+    <span class="name">Wayanad Escape 3N</span>
+    <span class="sub">3N / 4D · Wayanad</span>
+    <span class="price">₹11,000 <small>per person</small></span>
+  </span>
+  <span class="chev" aria-hidden="true">›</span>
+</a>
+  <a class="row" href="#pkg-ker-5n" data-region="Kerala">
+  <span class="pic tile"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#d6ecf3"/>
+        <circle cx="132" cy="28" r="11" fill="#f6c445"/>
+        <path d="M0 70 L58 30 L104 62 L146 36 L200 66 V100 H0 Z" fill="#7fb77e"/>
+        <path d="M0 80 L70 46 L138 80 L200 72 V100 H0 Z" fill="#4f9a5c"/>
+        <path d="M0 86 H200 M0 92 H200 M0 98 H200" stroke="#3d7f4a" stroke-width="2.2"/></svg></span>
+  <span class="info">
+    <span class="name">Kerala Classic 5N</span>
+    <span class="sub">5N / 6D · Kochi, Munnar, Thekkady, Alleppey</span>
+    <span class="price">₹24,000 <small>per person</small></span>
+  </span>
+  <span class="chev" aria-hidden="true">›</span>
+</a>
+  <a class="row" href="#pkg-bea-4n" data-region="Kerala">
+  <span class="pic tile"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#bfe3f2"/>
+        <circle cx="72" cy="24" r="11" fill="#ffd166"/>
+        <rect y="44" width="200" height="24" fill="#2d9cdb"/>
+        <path d="M0 52 Q25 47 50 52 T100 52 T150 52 T200 52" stroke="#8fd3f4" stroke-width="2" fill="none"/>
+        <path d="M0 66 Q100 56 200 64 V100 H0 Z" fill="#f2d29b"/>
+        <path d="M132 96 Q128 70 121 44" stroke="#7a4b2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M121 44 Q108 36 96 44 M121 44 Q112 30 124 26 M121 44 Q134 32 146 38 M121 44 Q138 44 144 54 M121 44 Q106 46 102 56" stroke="#2e8b57" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span>
+  <span class="info">
+    <span class="name">Kovalam &amp; Varkala Beaches 4N</span>
+    <span class="sub">4N / 5D · Kovalam, Varkala</span>
+    <span class="price">₹21,300 <small>per person</small></span>
+  </span>
+  <span class="chev" aria-hidden="true">›</span>
+</a>
+  <a class="row" href="#pkg-kas-5n" data-region="Kashmir">
+  <span class="pic tile"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#dbeaf7"/>
+        <path d="M10 80 L70 22 L130 80 Z" fill="#8aa6c1"/><path d="M58 34 L70 22 L82 34 L76 38 L70 32 L64 38 Z" fill="#ffffff"/>
+        <path d="M80 80 L130 32 L190 80 Z" fill="#6f8eae"/><path d="M120 42 L130 32 L140 42 L134 45 L130 40 L126 45 Z" fill="#ffffff"/>
+        <path d="M0 78 Q100 70 200 78 V100 H0 Z" fill="#ffffff"/>
+        <path d="M60 88 L66 72 L72 88 Z M74 90 L80 76 L86 90 Z M118 88 L124 70 L130 88 Z" fill="#2f6b4f"/></svg></span>
+  <span class="info">
+    <span class="name">Kashmir Paradise 5N</span>
+    <span class="sub">5N / 6D · Srinagar, Gulmarg, Pahalgam</span>
+    <span class="price">₹29,150 <small>per person</small></span>
+  </span>
+  <span class="chev" aria-hidden="true">›</span>
+</a>
+  <a class="row" href="#pkg-raj-6n" data-region="Rajasthan">
+  <span class="pic tile"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#fde2c4"/>
+        <circle cx="146" cy="24" r="10" fill="#f6c445"/>
+        <path d="M54 84 V48 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 V84 Z" fill="#c46a3a"/>
+        <path d="M86 48 Q100 26 114 48 Z" fill="#d98b4f"/><rect x="99" y="22" width="2" height="8" fill="#d98b4f"/>
+        <path d="M92 84 V68 Q100 58 108 68 V84 Z" fill="#7a3b1d"/>
+        <rect y="84" width="200" height="16" fill="#e8b27c"/></svg></span>
+  <span class="info">
+    <span class="name">Royal Rajasthan 6N</span>
+    <span class="sub">6N / 7D · Jaipur, Jodhpur, Udaipur</span>
+    <span class="price">₹30,950 <small>per person</small></span>
+  </span>
+  <span class="chev" aria-hidden="true">›</span>
+</a>
+  <a class="row" href="#pkg-jsm-2n" data-region="Rajasthan">
+  <span class="pic tile"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#f7d9a3"/>
+        <circle cx="132" cy="26" r="10" fill="#fff1c9"/>
+        <path d="M0 62 Q60 44 120 60 T200 56 V100 H0 Z" fill="#e2a85c"/>
+        <path d="M0 78 Q80 62 200 76 V100 H0 Z" fill="#c9823f"/>
+        <path d="M66 70 L80 50 L94 70 Z" fill="#ffffff"/><path d="M80 50 L80 70" stroke="#c9823f" stroke-width="1.5"/></svg></span>
+  <span class="info">
+    <span class="name">Jaisalmer Desert Camp 2N</span>
+    <span class="sub">2N / 3D · Jaisalmer</span>
+    <span class="price">₹11,250 <small>per person</small></span>
+  </span>
+  <span class="chev" aria-hidden="true">›</span>
+</a>
+  <div class="foot"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20holiday%20quotation.%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Plan my own trip on WhatsApp</a></div>
+</div>
+<section class="detail" id="pkg-mun-2n">
+  <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#d6ecf3"/>
+        <circle cx="132" cy="28" r="11" fill="#f6c445"/>
+        <path d="M0 70 L58 30 L104 62 L146 36 L200 66 V100 H0 Z" fill="#7fb77e"/>
+        <path d="M0 80 L70 46 L138 80 L200 72 V100 H0 Z" fill="#4f9a5c"/>
+        <path d="M0 86 H200 M0 92 H200 M0 98 H200" stroke="#3d7f4a" stroke-width="2.2"/></svg></span><a class="back" href="#" aria-label="All packages">←</a></div>
+  <div class="body">
+    <h2>Munnar Tea Trails 2N</h2>
+    <p class="company">Holiday Trails (sample)</p>
+    <p class="big">₹8,500 <small>per person · 2 sharing</small></p>
+    <p class="note">Starting price; your quote depends on dates and travellers.</p>
+    <div class="chips"><span>2 nights / 3 days</span><span>Kerala</span><span>Standard hotels</span><span>Breakfast</span></div>
+    <h3>Package includes</h3>
+    <ul class="ticks"><li>2 nights in a 3-star hill resort</li><li>Daily breakfast</li><li>Pick-up and drop by private cab</li><li>Munnar sightseeing</li></ul>
+    <h3>Day plan</h3>
+    <dl class="plan"><dt>Day 1</dt><dd>Arrive, drive up to Munnar past Cheeyappara waterfalls</dd><dt>Day 2</dt><dd>Eravikulam National Park, tea museum and Mattupetty dam</dd><dt>Day 3</dt><dd>Check out and drop</dd></dl>
+  </div>
+  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Munnar%20Tea%20Trails%202N%20(code%20MUN-2N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+</section>
+<section class="detail" id="pkg-alp-1n">
+  <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#f9dcb4"/>
+        <circle cx="100" cy="50" r="15" fill="#f4a259"/>
+        <rect y="56" width="200" height="44" fill="#4f8f8f"/>
+        <path d="M74 62 H126 L118 70 H82 Z" fill="#5a3825"/>
+        <path d="M84 62 Q100 50 116 62 Z" fill="#c98b4a"/>
+        <path d="M80 78 H120 M88 84 H112" stroke="#8cc0bd" stroke-width="2" stroke-linecap="round"/>
+        <path d="M40 22 q5 -5 10 0 q5 -5 10 0 M150 30 q4 -4 8 0 q4 -4 8 0" stroke="#5a3825" stroke-width="1.6" fill="none"/></svg></span><a class="back" href="#" aria-label="All packages">←</a></div>
+  <div class="body">
+    <h2>Alleppey Houseboat 1N</h2>
+    <p class="company">Holiday Trails (sample)</p>
+    <p class="big">₹6,500 <small>per person · 2 sharing</small></p>
+    <p class="note">Starting price; your quote depends on dates and travellers.</p>
+    <div class="chips"><span>1 nights / 2 days</span><span>Kerala</span><span>Standard hotels</span><span>All meals (breakfast, lunch, dinner)</span></div>
+    <h3>Package includes</h3>
+    <ul class="ticks"><li>1 night on a private houseboat</li><li>All meals on board</li><li>Pick-up and drop by private cab</li></ul>
+    <h3>Day plan</h3>
+    <dl class="plan"><dt>Day 1</dt><dd>Board the houseboat at noon, cruise the backwaters, sunset on the lake</dd><dt>Day 2</dt><dd>Breakfast on board, check out and drop</dd></dl>
+  </div>
+  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Alleppey%20Houseboat%201N%20(code%20ALP-1N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+</section>
+<section class="detail" id="pkg-wyd-3n">
+  <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#d9efe0"/>
+        <path d="M0 70 Q60 50 120 66 T200 60 V100 H0 Z" fill="#8cc58c"/>
+        <path d="M0 84 Q100 72 200 84 V100 H0 Z" fill="#5fa65f"/>
+        <rect x="66" y="56" width="4" height="24" fill="#6b4226"/><circle cx="68" cy="50" r="13" fill="#3f8f55"/>
+        <rect x="128" y="52" width="4" height="26" fill="#6b4226"/><circle cx="130" cy="44" r="15" fill="#2f7a46"/>
+        <rect x="98" y="62" width="3" height="16" fill="#6b4226"/><circle cx="99.5" cy="58" r="9" fill="#4f9a5c"/></svg></span><a class="back" href="#" aria-label="All packages">←</a></div>
+  <div class="body">
+    <h2>Wayanad Escape 3N</h2>
+    <p class="company">Holiday Trails (sample)</p>
+    <p class="big">₹11,000 <small>per person · 2 sharing</small></p>
+    <p class="note">Starting price; your quote depends on dates and travellers.</p>
+    <div class="chips"><span>3 nights / 4 days</span><span>Kerala</span><span>Standard hotels</span><span>Breakfast and dinner</span></div>
+    <h3>Package includes</h3>
+    <ul class="ticks"><li>3 nights in a 3-star resort</li><li>Breakfast and dinner</li><li>Private cab for the whole trip</li><li>Wayanad sightseeing</li></ul>
+    <h3>Day plan</h3>
+    <dl class="plan"><dt>Day 1</dt><dd>Arrive and check in, evening at leisure</dd><dt>Day 2</dt><dd>Edakkal caves and Soochipara waterfalls</dd><dt>Day 3</dt><dd>Muthanga wildlife sanctuary and Banasura dam</dd><dt>Day 4</dt><dd>Check out and drop</dd></dl>
+  </div>
+  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Wayanad%20Escape%203N%20(code%20WYD-3N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+</section>
+<section class="detail" id="pkg-ker-5n">
+  <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#d6ecf3"/>
+        <circle cx="132" cy="28" r="11" fill="#f6c445"/>
+        <path d="M0 70 L58 30 L104 62 L146 36 L200 66 V100 H0 Z" fill="#7fb77e"/>
+        <path d="M0 80 L70 46 L138 80 L200 72 V100 H0 Z" fill="#4f9a5c"/>
+        <path d="M0 86 H200 M0 92 H200 M0 98 H200" stroke="#3d7f4a" stroke-width="2.2"/></svg></span><a class="back" href="#" aria-label="All packages">←</a></div>
+  <div class="body">
+    <h2>Kerala Classic 5N</h2>
+    <p class="company">Holiday Trails (sample)</p>
+    <p class="big">₹24,000 <small>per person · 2 sharing</small></p>
+    <p class="note">Starting price; your quote depends on dates and travellers.</p>
+    <div class="chips"><span>5 nights / 6 days</span><span>Kerala</span><span>Standard hotels</span><span>Breakfast and dinner</span></div>
+    <h3>Package includes</h3>
+    <ul class="ticks"><li>5 nights in 3-star hotels and a houseboat</li><li>Breakfast and dinner (all meals on the houseboat)</li><li>Private cab for the whole trip</li><li>Sightseeing as per the plan</li></ul>
+    <h3>Day plan</h3>
+    <dl class="plan"><dt>Day 1</dt><dd>Arrive in Kochi: Fort Kochi and Chinese fishing nets</dd><dt>Day 2</dt><dd>Drive to Munnar, tea gardens on the way</dd><dt>Day 3</dt><dd>Eravikulam National Park and Mattupetty dam</dd><dt>Day 4</dt><dd>Thekkady: spice plantation and Periyar lake</dd><dt>Day 5</dt><dd>Alleppey houseboat cruise</dd><dt>Day 6</dt><dd>Check out and drop</dd></dl>
+  </div>
+  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Kerala%20Classic%205N%20(code%20KER-5N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+</section>
+<section class="detail" id="pkg-bea-4n">
+  <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#bfe3f2"/>
+        <circle cx="72" cy="24" r="11" fill="#ffd166"/>
+        <rect y="44" width="200" height="24" fill="#2d9cdb"/>
+        <path d="M0 52 Q25 47 50 52 T100 52 T150 52 T200 52" stroke="#8fd3f4" stroke-width="2" fill="none"/>
+        <path d="M0 66 Q100 56 200 64 V100 H0 Z" fill="#f2d29b"/>
+        <path d="M132 96 Q128 70 121 44" stroke="#7a4b2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M121 44 Q108 36 96 44 M121 44 Q112 30 124 26 M121 44 Q134 32 146 38 M121 44 Q138 44 144 54 M121 44 Q106 46 102 56" stroke="#2e8b57" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span><a class="back" href="#" aria-label="All packages">←</a></div>
+  <div class="body">
+    <h2>Kovalam &amp; Varkala Beaches 4N</h2>
+    <p class="company">Holiday Trails (sample)</p>
+    <p class="big">₹21,300 <small>per person · 2 sharing</small></p>
+    <p class="note">Starting price; your quote depends on dates and travellers.</p>
+    <div class="chips"><span>4 nights / 5 days</span><span>Kerala</span><span>Standard hotels</span><span>Breakfast</span></div>
+    <h3>Package includes</h3>
+    <ul class="ticks"><li>4 nights in 3-star beach resorts</li><li>Daily breakfast</li><li>Airport pick-up and drop</li><li>Sightseeing by private cab</li></ul>
+    <h3>Day plan</h3>
+    <dl class="plan"><dt>Day 1</dt><dd>Arrive in Trivandrum, check in at Kovalam, evening at Lighthouse beach</dd><dt>Day 2</dt><dd>Padmanabhaswamy temple and Poovar backwaters</dd><dt>Day 3</dt><dd>Drive to Varkala, cliff-top cafes at sunset</dd><dt>Day 4</dt><dd>Free day on the beach</dd><dt>Day 5</dt><dd>Check out and airport drop</dd></dl>
+  </div>
+  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Kovalam%20%26%20Varkala%20Beaches%204N%20(code%20BEA-4N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+</section>
+<section class="detail" id="pkg-kas-5n">
+  <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#dbeaf7"/>
+        <path d="M10 80 L70 22 L130 80 Z" fill="#8aa6c1"/><path d="M58 34 L70 22 L82 34 L76 38 L70 32 L64 38 Z" fill="#ffffff"/>
+        <path d="M80 80 L130 32 L190 80 Z" fill="#6f8eae"/><path d="M120 42 L130 32 L140 42 L134 45 L130 40 L126 45 Z" fill="#ffffff"/>
+        <path d="M0 78 Q100 70 200 78 V100 H0 Z" fill="#ffffff"/>
+        <path d="M60 88 L66 72 L72 88 Z M74 90 L80 76 L86 90 Z M118 88 L124 70 L130 88 Z" fill="#2f6b4f"/></svg></span><a class="back" href="#" aria-label="All packages">←</a></div>
+  <div class="body">
+    <h2>Kashmir Paradise 5N</h2>
+    <p class="company">Holiday Trails (sample)</p>
+    <p class="big">₹29,150 <small>per person · 2 sharing</small></p>
+    <p class="note">Starting price; your quote depends on dates and travellers.</p>
+    <div class="chips"><span>5 nights / 6 days</span><span>Kashmir</span><span>Standard hotels</span><span>Breakfast and dinner</span></div>
+    <h3>Package includes</h3>
+    <ul class="ticks"><li>5 nights in 3-star hotels</li><li>Breakfast and dinner</li><li>Airport pick-up and drop</li><li>Sightseeing by private cab</li></ul>
+    <h3>Day plan</h3>
+    <dl class="plan"><dt>Day 1</dt><dd>Arrive in Srinagar, shikara ride on Dal Lake</dd><dt>Day 2</dt><dd>Mughal gardens and old city</dd><dt>Day 3</dt><dd>Gulmarg: gondola ride and snow point</dd><dt>Day 4</dt><dd>Pahalgam via saffron fields</dd><dt>Day 5</dt><dd>Aru and Betaab valleys</dd><dt>Day 6</dt><dd>Check out and airport drop</dd></dl>
+  </div>
+  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Kashmir%20Paradise%205N%20(code%20KAS-5N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+</section>
+<section class="detail" id="pkg-raj-6n">
+  <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#fde2c4"/>
+        <circle cx="146" cy="24" r="10" fill="#f6c445"/>
+        <path d="M54 84 V48 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 V84 Z" fill="#c46a3a"/>
+        <path d="M86 48 Q100 26 114 48 Z" fill="#d98b4f"/><rect x="99" y="22" width="2" height="8" fill="#d98b4f"/>
+        <path d="M92 84 V68 Q100 58 108 68 V84 Z" fill="#7a3b1d"/>
+        <rect y="84" width="200" height="16" fill="#e8b27c"/></svg></span><a class="back" href="#" aria-label="All packages">←</a></div>
+  <div class="body">
+    <h2>Royal Rajasthan 6N</h2>
+    <p class="company">Holiday Trails (sample)</p>
+    <p class="big">₹30,950 <small>per person · 2 sharing</small></p>
+    <p class="note">Starting price; your quote depends on dates and travellers.</p>
+    <div class="chips"><span>6 nights / 7 days</span><span>Rajasthan</span><span>Standard hotels</span><span>Breakfast</span></div>
+    <h3>Package includes</h3>
+    <ul class="ticks"><li>6 nights in 3-star heritage hotels</li><li>Daily breakfast</li><li>Private cab for the whole trip</li><li>City tours as per the plan</li></ul>
+    <h3>Day plan</h3>
+    <dl class="plan"><dt>Day 1</dt><dd>Arrive in Jaipur, evening at Chokhi Dhani</dd><dt>Day 2</dt><dd>Amber fort, City Palace and Hawa Mahal</dd><dt>Day 3</dt><dd>Drive to Jodhpur</dd><dt>Day 4</dt><dd>Mehrangarh fort and the blue city</dd><dt>Day 5</dt><dd>Drive to Udaipur via Ranakpur</dd><dt>Day 6</dt><dd>Lake Pichola boat ride and City Palace</dd><dt>Day 7</dt><dd>Check out and drop</dd></dl>
+  </div>
+  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Royal%20Rajasthan%206N%20(code%20RAJ-6N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+</section>
+<section class="detail" id="pkg-jsm-2n">
+  <div class="banner"><span class="pic art"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="100" fill="#f7d9a3"/>
+        <circle cx="132" cy="26" r="10" fill="#fff1c9"/>
+        <path d="M0 62 Q60 44 120 60 T200 56 V100 H0 Z" fill="#e2a85c"/>
+        <path d="M0 78 Q80 62 200 76 V100 H0 Z" fill="#c9823f"/>
+        <path d="M66 70 L80 50 L94 70 Z" fill="#ffffff"/><path d="M80 50 L80 70" stroke="#c9823f" stroke-width="1.5"/></svg></span><a class="back" href="#" aria-label="All packages">←</a></div>
+  <div class="body">
+    <h2>Jaisalmer Desert Camp 2N</h2>
+    <p class="company">Holiday Trails (sample)</p>
+    <p class="big">₹11,250 <small>per person · 2 sharing</small></p>
+    <p class="note">Starting price; your quote depends on dates and travellers.</p>
+    <div class="chips"><span>2 nights / 3 days</span><span>Rajasthan</span><span>Standard hotels</span><span>Breakfast and dinner</span></div>
+    <h3>Package includes</h3>
+    <ul class="ticks"><li>2 nights in a desert camp</li><li>Breakfast and dinner</li><li>Camel safari at Sam sand dunes</li><li>Folk music evening</li></ul>
+    <h3>Day plan</h3>
+    <dl class="plan"><dt>Day 1</dt><dd>Arrive, Jaisalmer fort and Patwon ki Haveli</dd><dt>Day 2</dt><dd>Camel safari and sunset on the dunes</dd><dt>Day 3</dt><dd>Check out and drop</dd></dl>
+  </div>
+  <div class="cta"><a class="button" href="https://wa.me/918884437080?text=Hi!%20I&#39;d%20like%20a%20quote%20for%20Jaisalmer%20Desert%20Camp%202N%20(code%20JSM-2N)%20(via%20Catalog%20page)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Get my quote on WhatsApp</a></div>
+</section>
+</div>
+<script>
+// Region chips, and the list/detail switch for browsers without :has().
+(function () {
+  var page = document.querySelector(".page");
+  function view() {
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    page.classList.toggle("showing", !!(target && target.classList.contains("detail")));
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", view);
+  view();
+  document.querySelectorAll(".filters button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".filters button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      document.querySelectorAll(".row").forEach(function (r) { r.hidden = !!b.dataset.region && r.dataset.region !== b.dataset.region; });
+    });
+  });
+})();
+</script>
+</body>
+</html>
